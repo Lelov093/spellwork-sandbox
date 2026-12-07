@@ -1,0 +1,85 @@
+.resource{width:174px;height:6px;background:#30384b;border:1px solid #e0d4b694;margin:8px 0 1px}.resource i{display:block;height:100%;background:linear-gradient(90deg,#62a2cc,#b8eff6)}#meter{font-variant-numeric:tabular-nums}#aim{min-height:1.8em}#hint{background:#22293dcc;color:white;padding:.3em .8em}#hint:empty{display:none}
+/* Field HUD */
+.location{top:17px;left:24px;font-size:14px}.location span{font-size:11px}
+#assignment,#bookButton,#hud{background:linear-gradient(110deg,#182437ed,#303246da);box-shadow:0 3px 14px #18213740;color:#fff3dc;border:1px solid #d1b68c9c}
+#guidanceHud{position:absolute;left:24px;top:51px;z-index:2;display:grid;gap:8px;width:min(318px,43vw);pointer-events:none}
+#assignment{display:flex;align-items:center;gap:10px;padding:8px 13px 10px 10px;border-left:3px solid #e3bc7d;border-radius:3px 8px 8px 3px}
+#assignment strong{font:600 17px/1.5 SimSun,serif;letter-spacing:.09em}.compass{font-size:28px;color:#f4d294}
+#lessonStatus{display:block;color:#e3bf88;font-size:11px;font-variant-numeric:tabular-nums}
+#quest{font-size:13px;color:#f4ead9}
+#bookButton{position:absolute;top:17px;right:24px;z-index:2;display:flex;align-items:center;gap:10px;border-radius:5px;padding:7px 11px;font:600 15px/1.25 SimSun,serif;letter-spacing:.05em}
+#bookButton small{display:block;margin-top:4px;font:11px/1.2 "Microsoft YaHei",sans-serif;color:#f5d292}.bookGlyph{position:relative;display:grid;place-items:center;width:25px;height:30px;border:2px solid #e1c386;border-radius:4px 2px 2px 4px;background:#42516b;box-shadow:inset 3px 0 #79738a;color:#ffddae}
+kbd{font:600 12px/1.3 ui-monospace,monospace;border:1px solid #d8c4a5a6;border-radius:4px;padding:1px 4px}
+#hotbar{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:9px;border-bottom:1px solid #d9bf90a1;padding:0 8px 3px}
+#fieldUi #studyEmptySlot{align-self:center;display:flex;align-items:center;gap:5px;padding:5px 8px;background:#22304be8;border:1px solid #ad966b;border-radius:5px;white-space:nowrap}
+#fieldUi #studyEmptySlot kbd{position:static;border-radius:3px}
+#fieldUi #studyEmptySlot[aria-pressed=true]{border-color:#ffdc91;box-shadow:0 0 5px #e4bc7870}
+.seal{border:0;background:none;padding:0;position:relative;color:#fff3d6;display:grid;justify-items:center;gap:1px;text-shadow:0 1px 4px #171421,0 0 3px #221d2c;line-height:1.3;font-size:11px}
+.seal canvas{width:49px;height:49px;border-radius:50%;box-shadow:0 2px 7px #141829a6;transition:transform .15s,filter .15s}
+.seal kbd{position:absolute;top:34px;left:0;border-radius:50%;background:#282434;padding:1px 4px}
+.seal[aria-pressed=true] canvas{outline:2px solid #ffdc91;outline-offset:2px;filter:drop-shadow(0 0 5px #ffc770);transform:translateY(-3px)}
+.seal[aria-pressed=true]::after{content:'◆';position:absolute;color:#ffdb8e;top:-14px;font-size:11px}.seal[aria-pressed=true] kbd{background:#f3cf91;color:#352737}
+.seal:disabled{opacity:1;cursor:default}.seal:disabled canvas{filter:grayscale(.94) brightness(.66)}.seal:disabled span{color:#e4dfdf}
+#hud{left:24px;bottom:19px;padding:8px 14px 9px 10px;gap:7px;border-radius:5px}#hud strong{font-size:15px}.manaRow{display:flex;align-items:center;gap:8px}.resource{width:108px;height:6px;margin:0}.sigil{font-size:25px}#meter{font:11px/1.5 ui-monospace,monospace}
+#aim{position:absolute;left:50%;top:calc(50% + 18px);transform:translateX(-50%);padding:2px 7px;background:#263146bc;color:#fff5dd;border-radius:4px;min-height:0;text-shadow:0 1px 3px #202535;pointer-events:none}#aim:empty{display:none}
+#castHelp{display:block;margin-top:5px;font-size:11px;color:#ead9c7}
+#reticle.far{border-style:dashed;border-color:#e7edf3}#reticle.hot i{width:4px;height:4px}
+#reticle.heating{border-radius:3px;box-shadow:0 0 7px #ffd597}
+#reticle.charging::after{content:'';position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(#ffda94 var(--charge,0%),#202c489c 0);mask:radial-gradient(transparent 57%,#000 61%)}
+#reticle.charged::after{background:#fff1bd;filter:drop-shadow(0 0 4px #ffb966)}
+#hint{bottom:98px;font-size:13px;text-align:center;border-radius:3px}
+#reward{position:absolute;left:50%;top:17%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;color:#fff5dd;background:linear-gradient(110deg,#262737f5,#3e3b50f2);border:1px solid #e2bb7d;border-radius:4px;padding:10px 22px;pointer-events:none;box-shadow:0 4px 22px #1d192d4d}
+.rewardStar{font-size:29px;color:#ffdb8c}#rewardTitle{font:600 18px/1.4 SimSun,serif}#rewardAmount{display:block;font-size:13px;color:#ffda91}
+#replay,#spellTrial,#beaconTrial,#liftTrial,#archTrial,#graduationTrial{color:#efdab9;font-size:13px;text-underline-offset:4px}
+#iceProgress{padding:8px 11px;border:1px solid #a3c7d5b8;border-left:3px solid #a8d5e1;border-radius:3px 8px 8px 3px;background:linear-gradient(108deg,#202d47f5,#344358e8);color:#e4f3f3;box-shadow:0 3px 14px #18213740;--ice-track:#596e85;--ice-fill:#ffc387}
+.ice-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ice-heading b{font-variant-numeric:tabular-nums}
+#iceProgress strong{font:600 16px/1.3 SimSun,serif;letter-spacing:.06em}
+#icePercent{color:#ffdc9a;font-size:15px}
+.ice-summary progress{display:block;appearance:none;width:100%;height:5px;margin:7px 0 5px;border:0;border-radius:4px;overflow:hidden;background:var(--ice-track);accent-color:var(--ice-fill)}
+.ice-summary progress::-webkit-progress-bar{background:var(--ice-track)}
+.ice-summary progress::-webkit-progress-value{background:var(--ice-fill)}
+.ice-summary progress::-moz-progress-bar{background:var(--ice-fill)}
+.ice-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:11px;line-height:1.5}
+#iceProgress kbd{font-size:9px}
+#reward.graduation{border-color:#f5d599;background:linear-gradient(105deg,#492d38fa,#2f2d47f5);box-shadow:0 0 29px #f8a74c65}
+#highHeatStatus,#flightStatus{margin-top:5px;color:#ead9c7;font-size:11px;line-height:1.65}#highHeatStatus kbd,#flightStatus kbd{font-size:10px;margin-right:3px}
+#heatTimer{margin-left:4px;color:#f4d696;font-variant-numeric:tabular-nums}#highHeatStatus.active,#highHeatStatus.active #heatTimer{color:#ffc362}
+#flightTimer{margin-left:4px;color:#cfe8e8;font-variant-numeric:tabular-nums}#flightStatus.active{color:#c7f2ed}#flightControls{display:block;font-size:10px;color:#cee0e4}
+.actions{flex-wrap:wrap;align-items:flex-start}
+#practiceRoutes{font-size:13px;color:#efdab9;min-width:7.4em;flex:1}
+#practiceRoutes summary{cursor:pointer;padding:7px 0;line-height:1.65}
+.practiceLinks{display:flex;flex-wrap:wrap;gap:5px 12px;padding:0 0 3px 12px}
+#furnaceReadout{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:7px;font-size:11px;color:#e3d7c7}
+#furnaceReadout div{display:grid;grid-template-columns:auto minmax(27px,56px) minmax(2em,auto);align-items:center;gap:5px}
+#furnaceReadout i{position:relative;height:4px;border-radius:2px;background:linear-gradient(90deg,#ed8455 var(--heat,0%),#595365 var(--heat,0%))}
+#furnaceReadout i::after{content:'';position:absolute;left:57%;width:1px;height:7px;top:-1px;background:#ffe3ac}
+#furnaceReadout .latched{color:#ffdb91}
+#furnaceReadout .latched i{background:linear-gradient(90deg,#ffbf62 var(--heat,0%),#595365 var(--heat,0%))}
+#furnaceReadout small{font-size:inherit;font-variant-numeric:tabular-nums}
+#beaconMarker{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-108%);pointer-events:none;color:#fff1cc;font-size:11px;text-shadow:0 1px 4px #211e2f}
+#beaconMarker i{display:block;width:10px;height:10px;border:1px solid #ffda92;background:#664b44;box-shadow:0 0 7px #ffdf9a;transform:rotate(45deg)}
+#beaconMarker span{padding:1px 6px;border-radius:3px;background:#222c40e8;white-space:nowrap}
+#beaconMarker.edge i{width:15px;height:12px;border:0;background:#ffdc96;clip-path:polygon(0 23%,52% 23%,52% 0,100% 50%,52% 100%,52% 77%,0 77%);transform:rotate(var(--bearing))}
+#beaconMarker.object-marker{gap:3px;transform:translate(-50%,-100%);font-size:13px;text-shadow:none}
+#beaconMarker.object-marker span{order:-1;padding:3px 8px;border:1px solid #e8cb8a;background:#19263ef5}
+#beaconMarker.object-marker:not(.edge){transform:translate(-50%,calc(-100% - 14px))}
+#beaconMarker.object-marker:not(.edge) i{width:11px;height:8px;border:0;background:#ffe0a1;clip-path:polygon(0 0,100% 0,50% 100%);transform:none}
+.field-tools{position:absolute;top:76px;right:24px;z-index:2;display:flex;gap:7px}
+.field-tools button{background:#202b3eea;color:#fff0d3;border:1px solid #d1b68c9c;padding:4px 8px;border-radius:4px;font-size:12px}
+.field-tools kbd,#mapBack kbd{margin-left:4px}
+#fieldMap{position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,#151e338c 0%,transparent 35%),linear-gradient(180deg,#151e3377,transparent 23%,transparent 75%,#151e339d)}
+.mapHeading,.mapKey,#mapBack,#mapNorth{position:absolute;z-index:1;color:#fff1d6;background:#1e293eee;border:1px solid #d1b68c9c;border-radius:5px}
+.mapHeading{top:22px;left:24px;padding:10px 15px}.mapHeading h2{margin:0 0 2px;font-size:25px}.mapHeading p{margin:0;font-size:13px;color:#efd2a5}
+#mapBack{right:24px;top:22px;padding:7px 12px}#mapNorth{right:24px;top:77px;padding:1px 7px;font-size:12px}
+.mapKey{left:24px;bottom:22px;padding:8px 14px;font-size:13px}.mapKey p{margin:0 0 4px;color:#bcebe6;font-size:11px}
+#mapLegend{padding-left:1.25em;margin:0;color:#e7dfd0}#mapLegend [aria-current]{color:#ffdb94;font-weight:700}
+#mapPins{position:absolute;inset:0;pointer-events:none}
+#mapPins span,#mapPlayer{position:absolute;display:grid;place-items:center;width:22px;height:22px;transform:translate(-50%,-50%);font:700 12px/1 "Microsoft YaHei",sans-serif}
+#mapPins span{border-radius:50%;border:1px solid #f3d4a8;background:#293447;color:#fff4de;box-shadow:0 2px 4px #1a203d8c}
+#mapPins span.active{background:#ffe09c;color:#392e30;box-shadow:0 0 0 4px #592f2599;z-index:1}
+#mapPlayer{transform:translate(-50%,-50%) rotate(var(--facing));color:#c1fff4;font-size:22px;text-shadow:0 0 2px #182637,0 0 5px #101727;z-index:2}
+#enter:focus-visible,#practiceRoutes summary:focus-visible,.field-tools button:focus-visible,#mapBack:focus-visible,#practiceRoutes a:focus-visible,#bookButton:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
+@media(max-width:740px){#hud{left:8px;bottom:9px;padding:5px}.resource{width:62px}#hotbar{bottom:8px}.seal canvas{width:40px;height:40px}.seal kbd{top:26px}#guidanceHud,.location{left:8px}#bookButton,.field-tools{right:8px}}
+.pointMote{position:fixed;width:12px;height:12px;background:#fff0bd;clip-path:polygon(50% 0,60% 38%,100% 50%,61% 60%,50% 100%,40% 62%,0 50%,39% 39%);pointer-events:none}
+.seal:disabled::before{content:'';position:absolute;z-index:1;top:2px;right:2px;width:7px;height:6px;border-radius:2px;background:#cfbeb0;box-shadow:0 -3px 0 -1px #60576b,0 -4px 0 0 #cfbeb0}

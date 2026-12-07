@@ -1,0 +1,25 @@
+Spellwork Sandbox / 魔法沙盒
+Copyright 2026 Lelov
+
+The original project is distributed under the Apache License, Version 2.0.
+The third-party components below retain their respective licenses.
+
+Three.js 0.186.1 is used for rendering and geometry. Its MIT license is
+available at node_modules/three/LICENSE after dependency installation and
+is included in the Windows package.
+https://github.com/mrdoob/three.js/tree/r186
+
+Three.js includes Mapbox Earcut 3.0.2 under the ISC License.
+See research/licenses/Earcut-ISC.txt.
+
+Rapier 0.19.3 is used for rigid bodies and collision under Apache-2.0.
+See research/licenses/Rapier-Apache-2.0.txt.
+https://github.com/dimforge/rapier.js
+
+Fire, smoke and spark textures use Kenney Vleugels's Particle Pack 1.1
+under CC0 1.0. See research/fire-training/particles/LICENSE.txt.
+https://kenney.nl/assets/particle-pack
+
+The Windows package bundles Node.js 24.11.1 for the local HTTP server.
+See research/showcase/Node-v24.11.1-LICENSE.txt.
+https://nodejs.org/en/blog/release/v24.11.1

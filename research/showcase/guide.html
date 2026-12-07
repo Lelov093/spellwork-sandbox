@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《魔法沙盒》玩家指南。学习构筑第一个术式，查阅各项试练、按键和存档方式。">
+  <title>《魔法沙盒》玩家指南</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./guide.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#intro">跳到正文</a>
+  <header class="guide-header">
+    <div class="page-width">
+      <h1>《魔法沙盒》玩家指南</h1>
+      <p>从空白手记写出第一道术式，再到庭院里亲手试一试。</p>
+      <nav class="quick-links" aria-label="常用入口">
+        <a href="#first-spell">第一次玩</a>
+        <a href="#courses">查找课题</a>
+        <a href="#saves">存档与重试</a>
+      </nav>
+    </div>
+  </header>
+  <div class="page-width guide-layout">
+    <nav class="contents" id="contents" aria-labelledby="contents-title">
+      <h2 id="contents-title">目录</h2>
+      <ul>
+        <li><a href="#intro">认识游戏</a></li>
+        <li><a href="#first-spell">第一次从空白手记构筑</a></li>
+        <li><a href="#journal">研究手记速查</a></li>
+        <li><a href="#courses">各课题</a>
+          <ul>
+            <li><a href="#first-spell">冻水过渠</a></li>
+            <li><a href="#fireball">火球术构筑</a></li>
+            <li><a href="#compose">自由构筑</a></li>
+            <li><a href="#objects">水渠实物构筑</a></li>
+            <li><a href="#flip">水渠翻板</a></li>
+            <li><a href="#timber">拆件与搭架</a></li>
+            <li><a href="#fire-training">火魔法专项训练</a>
+              <ul>
+                <li><a href="#fire-spells">法术与能力速查</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="#controls">按键速查</a></li>
+        <li><a href="#saves">存档与重试</a></li>
+      </ul>
+    </nav>
+    <main>
+      <section id="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">认识游戏</h2>
+        <p>《魔法沙盒》是一款 PC 单人第一人称游戏。你在研究手记里组合操作、显象和时机，再把术式带到庭院。冻出的冰可以走，切开的木料可以搬运和接合，压板也能让另一条规则接着生效。</p>
+        <p>想先学一次完整构筑，在主菜单选「开始试玩」，先冻水过渠，再去工坊。想跳到特定内容，可用「选择研习课题」。想沿同一座庭院逐步解锁火法、提高威力和射程，进入「火魔法专项训练」。</p>
+        <p>把 Windows x64 试玩包解压到普通文件夹，双击「启动魔法沙盒.cmd」，用支持 WebGL 2 的 Chrome 或 Edge 进入。试玩时保持服务窗口开启。双击包里的「玩家指南.html」也能离线阅读。从游戏内打开时，用浏览器返回可回到主菜单。点图可查看原尺寸。</p>
+      </section>
+
+      <section id="first-spell" aria-labelledby="first-title">
+        <h2 id="first-title">第一次从空白手记构筑</h2>
+        <p>这条路线会教你写出冻结术、把它装进法术栏，并亲自走到水渠对岸。</p>
+        <ol class="steps">
+          <li>
+            <h3>进入冻水过渠，先做一次降温练习</h3>
+            <p>选「开始试玩」。进入庭院后点一下画面，用鼠标转向。对准水面按住左键定圆心，移动准星调大小，松手描线。等界线闭合后按 <kbd>E</kbd> 降温，看圈里的水变成冰。</p>
+            <figure>
+              <a href="./media/main-menu.png" target="_blank" rel="noopener"><img src="./media/main-menu.png" width="1280" height="720" loading="lazy" alt="主菜单的开始试玩和玩家指南入口"></a>
+              <figcaption>选「开始试玩」进入冻水过渠。可以随时从主菜单打开「玩家指南」。</figcaption>
+            </figure>
+          </li>
+          <li>
+            <h3>打开空白手记，把两张卡放到对应时机</h3>
+            <p>完成练习后按 <kbd>J</kbd>，打开冻结术草稿。把「圈定施法区」放进「松手」，把「降温」放进「界线闭合」。可以直接拖到该行，也可以先点卡片，再点时机标签。</p>
+            <div class="comparison">
+              <figure>
+                <a href="./media/guide/freeze-blank.png" target="_blank" rel="noopener"><img src="./media/guide/freeze-blank.png" width="1280" height="800" loading="lazy" alt="空白冻结术草稿，左侧已学操作，右侧有松手和界线闭合两个空框"></a>
+                <figcaption>打开草稿。左边选操作，右边选它何时执行。</figcaption>
+              </figure>
+              <figure>
+                <a href="./media/recipe.png" target="_blank" rel="noopener"><img src="./media/recipe.png" width="1280" height="720" loading="lazy" alt="圈定施法区已经放进松手，降温已经放进界线闭合，现场试放按钮可用"></a>
+                <figcaption>两张卡就位后，右下角「现场试放」可以点击。</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li>
+            <h3>试放一次，再封装到 4 号槽</h3>
+            <p>点「现场试放」，回庭院给一块仍是水面的区域画圈。现在界线闭合时会自动降温。结出新冰后按 <kbd>J</kbd> 回手记，点「封装到 4 号槽」。</p>
+          </li>
+          <li>
+            <h3>铺出能走的冰路，过渠取样</h3>
+            <p>用 <kbd>4</kbd> 号槽施放冻结术。把圆心放在水渠中间，拉大到接近两岸，或者分几次把冰面接起来。等冰面冻实再走到对岸，在木匣旁按 <kbd>E</kbd> 取样。完成后可去<a href="#timber">拆件与搭架</a>，也可留在水渠试着用 <kbd>3</kbd> 号火球术融开一段，再用 <kbd>4</kbd> 补冻走过去。</p>
+            <figure>
+              <a href="./media/ice-route.png" target="_blank" rel="noopener"><img src="./media/ice-route.png" width="1280" height="720" loading="lazy" alt="角色在水渠的承重冰面上，前方是对岸木匣"></a>
+              <figcaption>冰路连到对岸后，走到木匣近旁取样。</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </section>
+
+      <section id="journal" aria-labelledby="journal-title">
+        <h2 id="journal-title">研究手记速查</h2>
+        <p>左侧是可用的卡。「光球」和「范围」是显象，决定由什么承载术式。比如，光球能被牵动，范围可以把降温限制在选定区域。牵引、降温、划界等母律操作决定要做什么。右侧每一行决定何时执行。同一行里，箭头显示卡片从左到右的顺序。</p>
+        <table>
+          <caption>常见时机</caption>
+          <thead><tr><th scope="col">时机</th><th scope="col">什么时候发生</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">按住</th><td>左键按下并维持法术时，常用来准备光球、蓄热或牵引。</td></tr>
+            <tr><th scope="row">沿途</th><td>光球或系着场的实物移动时，持续作用于经过的位置。</td></tr>
+            <tr><th scope="row">松手</th><td>释放施法键时，可以确认落点、切开木件或接合两端。</td></tr>
+            <tr><th scope="row">抵达施法区</th><td>光球到达松手锁定的施法区后触发。</td></tr>
+            <tr><th scope="row">界线闭合</th><td>描出的界线完成时触发。</td></tr>
+            <tr><th scope="row">延时后</th><td>术式走到等待阶段并经过设定的秒数后触发。</td></tr>
+            <tr><th scope="row">进界／离界</th><td>选定的触发物穿过边界时触发。进入和离开可以分别设置。</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>移动或删除卡片。</strong> 把已放入的卡片拖到别行，也可先点这张卡再点时机。点卡旁的移除按钮撤下它。遇到滚动区，可以滚动后投放，拖到时机列表边缘也能继续翻行。</li>
+          <li><strong>指认与选对象。</strong> 在「实物构筑」点「名相·到庭院指认」，用准星对准物品按 <kbd>E</kbd>。回手记后可以在卡片上选择已指认的对象。找不到物品时，在「定位实物」里选名字，回庭院跟随标记找过去。</li>
+          <li><strong>试放与封装。</strong> 看手记底部的提示，再到现场把草稿的作用实际做出来。自由构筑、翻板和工坊里，给试过的草稿命名，选择 <kbd>5</kbd> 或 <kbd>6</kbd> 号槽并封装。用「载入已封装术式」可取回原配方继续改。</li>
+        </ul>
+      </section>
+
+      <section id="courses" aria-labelledby="courses-title">
+        <h2 id="courses-title">各课题</h2>
+        <p>在主菜单选「选择研习课题」可进入下列研习。冻水过渠和从空白构筑的步骤见<a href="#first-spell">第一次玩</a>。火专项有自己的主菜单入口。</p>
+
+        <article id="fireball">
+          <h3>火球术构筑</h3>
+          <p>先完成蓄热、划界、牵球和射出四段练习。练习成功后按 <kbd>E</kbd> 继续。牵球时用准星改变高低和方向，滚轮调距离，把球放稳在另一只杯口里。</p>
+          <table>
+            <caption>从空白构筑火球术</caption>
+            <thead><tr><th scope="col">时机</th><th scope="col">放入的卡</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">按住</th><td>蓄热</td></tr>
+              <tr><th scope="row">松手</th><td>圈定施法区 → 牵往施法区</td></tr>
+              <tr><th scope="row">抵达施法区</th><td>放热</td></tr>
+            </tbody>
+          </table>
+          <p>试放时按住左键蓄热，瞄准远处冰靶松手，观察热球到达后留下的融痕。回手记把「放热」移到「松手」，用相近的蓄热量再试，观察近处冰样。试放成功后可封装到 <kbd>3</kbd> 号槽。</p>
+          <figure>
+            <a href="./media/guide/fireball-draft.png" target="_blank" rel="noopener"><img src="./media/guide/fireball-draft.png" width="1280" height="800" loading="lazy" alt="火球术草稿中，蓄热在按住，圈定和牵引在松手，放热在抵达施法区"></a>
+            <figcaption>给火球术更换放热时机，比较哪块冰样先受热。</figcaption>
+          </figure>
+        </article>
+
+        <article id="compose">
+          <h3>自由构筑</h3>
+          <p>到水渠西岸按 <kbd>J</kbd>，点「新建空白」。在「按住」一行依次放入光球、牵引、范围、划界、系定，在「沿途」放降温。试放时，按住左键从脚边的水面慢慢牵球向对岸。走一走结出的冰面。</p>
+          <p>在手记里先「换清水」，再把同一张降温卡从「沿途」拖到「抵达施法区」重新试放。松手锁定落点，等球抵达，观察冰出现在哪里。</p>
+          <div class="comparison">
+            <figure>
+              <a href="./media/guide/cool-along.png" target="_blank" rel="noopener"><img src="./media/guide/cool-along.png" width="1280" height="800" loading="lazy" alt="沿途降温在光球经过的水面上留下连续冰带"></a>
+              <figcaption>沿途降温，冰随光球经过的位置形成。</figcaption>
+            </figure>
+            <figure>
+              <a href="./media/guide/cool-arrival.png" target="_blank" rel="noopener"><img src="./media/guide/cool-arrival.png" width="1280" height="800" loading="lazy" alt="抵达施法区时降温，只在光球落点结冰"></a>
+              <figcaption>抵达时降温，冰集中在锁定的终点。</figcaption>
+            </figure>
+          </div>
+          <p>还可以试两种变化。想搭临时冰桥，在「按住」用范围、条带划界和蓄热，在「界线闭合」降温、在「延时后」放热。沿横穿水渠的方向瞄准中部，蓄满热量再松手。想在整冰上开渠，把牵球铺冰的降温改成放热，并加上蓄热。先蓄热，再拖动光球融出水槽。</p>
+        </article>
+
+        <article id="objects">
+          <h3>水渠实物构筑</h3>
+          <p>在自由构筑的课题详情点「进入实物构筑」，也可在水渠打开手记后点「实物构筑」。定位并指认铜滑块、门上冰扣和架上冰扣后，手记会显示对应照片。</p>
+          <figure>
+            <a href="./media/guide/object-targets.png" target="_blank" rel="noopener"><img src="./media/guide/object-targets.png" width="1440" height="900" loading="lazy" alt="实物构筑页列出铜滑块、门上冰扣与架上冰扣三张指认照片"></a>
+            <figcaption>手记顶栏可选越界触发物，作用对象可在对应操作卡上另选。</figcaption>
+          </figure>
+          <ol>
+            <li><strong>比较两种搬运。</strong> 把「牵引」放到「按住」，对象选铜滑块。按住时沿轨移动准星，可以中途停住或拉回。试放后给牵引术命名，封装到一个空槽。另建一份草稿，在「按住」放范围与划界，在「界线闭合」放推力。从近岸朝压板方向，瞄着滑块所在处布场。松手后可以转身，留在原处的场会继续推送。</li>
+            <li><strong>指定融冰。</strong> 先点「备对照冰路」。在「按住」放范围、划界和蓄热，越界触发物选铜滑块。在「进界」放「放热」卡，卡上选门上冰扣。在轨道中段蓄热布界，再用已封装的牵引术送滑块进界。看门扣融开后，走一遍旁边的冰路。做下一轮前点「复位实物与场」。可以只把触发物换成光球，看看滑块再进界会发生什么。也可以只把作用对象换成架上冰扣，仍让滑块进界。</li>
+            <li><strong>让场随实物移动。</strong> 在「按住」放范围、划界、系定，系定对象选滑块，在「沿途」放降温。布场后牵动滑块，观察它经过的水面。换整冰水样，加入蓄热并将降温改成放热，可观察融出的水槽。</li>
+          </ol>
+          <aside class="goal"><h4>终题目标</h4><p>让铜滑块留在压板上，并亲自过渠抵达对岸。</p></aside>
+        </article>
+
+        <article id="flip">
+          <h3>水渠翻板</h3>
+          <ol>
+            <li><strong>压板对照。</strong> 在手记选「压板对照」，按指引指认铜滑块、轨端压板和试验冰扣。打开「界阈·定阈」，按图填好五栏，时机先选「压下时」。点「现场布置」后按住左键蓄热，松手布下规则。用牵引术把滑块送上压板，观察冰扣。再点「压板对照」复位，按原样布置但改选「抬起时」。先压住压板，再拉走滑块，对照冰扣在什么时候融化。</li>
+            <li><strong>借力与断缘。</strong> 切到「借力与断缘」，指认铜滑块和石配重。把「结」放在「松手」并选择两端，试放时在庭院点一下左键。牵动滑块，看绳拉紧后配重如何移动。要解除连接，在新草稿的「松手」放「断缘」，选现场那条连接再试放。断缘也可以由压板触发。</li>
+            <li><strong>查阅接力记录。</strong> 用两个规则位分别布置。第一条规则若改变了物件或连接，受影响的物件就可能压下或离开另一块压板，触发第二条。在「已布规则」看各条状态，在「机关记录」核对触发顺序。两条规则可以分别替换和撤除。</li>
+          </ol>
+          <figure>
+            <a href="./media/guide/plate-rule.png" target="_blank" rel="noopener"><img src="./media/guide/plate-rule.png" width="1440" height="900" loading="lazy" alt="压板对照的定阈页显示铜滑块、轨端压板、压下时、放热和试验冰扣"></a>
+            <figcaption>压板对照练习。准备对照时，先只改「时机」这一栏。</figcaption>
+          </figure>
+          <aside class="goal"><h4>终题目标</h4><p>取回孤台上的样本，带回起岸。</p></aside>
+        </article>
+
+        <article id="timber">
+          <h3>拆件与搭架</h3>
+          <ol>
+            <li><strong>选择切面。</strong> 在空白草稿的「按住」放「划界」，在「松手」放「切割」。「快速切面」用准星选点，滚轮调倾角，<kbd>Q</kbd> 换切向。「画线切面」要先瞄准木件，再按住左键拖出切线，滚轮可绕线调倾角。看见金色截线后松手切割，右键可取消。</li>
+            <li><strong>认出并搬动碎料。</strong> 切开的碎块各自可被指认。选一块对准按 <kbd>E</kbd>，再用「按住 → 牵引」搬开。按住搬运时，滚轮调距离，<kbd>Q</kbd> 转向，<kbd>Z</kbd>／<kbd>X</kbd> 调俯仰。</li>
+          </ol>
+          <figure>
+            <a href="./media/cut-line.png" target="_blank" rel="noopener"><img src="./media/cut-line.png" width="1280" height="720" loading="lazy" alt="梁上显示实际切口所在的金色截线，切割尚未释放"></a>
+            <figcaption>看梁上的金色截线，确认切口后再松手。</figcaption>
+          </figure>
+          <p>在「结与缚」练习中指认短板和木支架。把「结」放在「松手」并选择两端，试着牵动短板。要解除时，把「断缘」放在「松手」，选相应的现场连接并施放。然后用同样两端试「缚」，将短板搬到接点附近，出现贴合预览时松手。比较绳结的摆动和固定后的姿态。</p>
+          <div class="comparison">
+            <figure>
+              <a href="./media/guide/rope.png" target="_blank" rel="noopener"><img src="./media/guide/rope.png" width="1440" height="900" loading="lazy" alt="结与缚练习中，用绳结连在支点上的短板可以摆动"></a>
+              <figcaption>结。短板受绳牵连，仍可摆动。</figcaption>
+            </figure>
+            <figure>
+              <a href="./media/guide/lash.png" target="_blank" rel="noopener"><img src="./media/guide/lash.png" width="1440" height="900" loading="lazy" alt="短板在木支架上缚牢并保持姿态"></a>
+              <figcaption>缚。短板贴在支点上，保持相对姿态。</figcaption>
+            </figure>
+          </div>
+          <aside class="goal"><h4>终题目标</h4><p>登上高台取回样本，带回工坊入口。</p></aside>
+        </article>
+
+        <article id="fire-training">
+          <h3>火魔法专项训练</h3>
+          <p>从主菜单进入火专项，选「进入训练」或「继续训练」。先融开木匣的两枚冰扣，靠近按 <kbd>E</kbd> 取出木匣。按 <kbd>J</kbd> 打开研究手记，在「魔法技能」用得到的点数学习火法。<kbd>T</kbd> 打开任务总表，<kbd>M</kbd> 打开庭院图。</p>
+          <section id="fire-spells" aria-labelledby="fire-spells-title">
+            <h4 id="fire-spells-title">法术与能力速查</h4>
+            <p>用 <kbd>1</kbd> 到 <kbd>6</kbd> 切换已习得的火法。施法前可看魔力栏下方的当前操作提示。</p>
+            <table aria-labelledby="fire-spells-title">
+              <thead><tr><th scope="col">法术</th><th scope="col">施放与用途</th><th scope="col">何时学到</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><kbd>1</kbd> 基础火焰</th><td>对准目标按住左键，持续加热准星所指的位置。适合精确融开单个冰扣或冰柱。</td><td>进入训练时已习得。</td></tr>
+                <tr><th scope="row"><kbd>2</kbd> 扇形火焰</th><td>按住左键，火舌向两侧展开。瞄准相邻的两处冰脚之间，可同时加热它们。</td><td>取出木匣获得点数后，花 2 点学习。</td></tr>
+                <tr><th scope="row"><kbd>3</kbd> 蓄力火弹</th><td>按住左键蓄力，瞄准后松手射出一枚火弹，在命中处释放热量。适合隔沟点火或加热远处的单个目标。</td><td>释放运料车并让它过线后，花 3 点学习。</td></tr>
+                <tr><th scope="row"><kbd>4</kbd> 火墙</th><td>瞄准近处平地，看到落点线后点击左键。火墙在原地持续加热 4 秒，期间可以切换火法去处理别处。「火墙延时」学成后可持续 7 秒。</td><td>重燃山口引航灯后，花 3 点学习。</td></tr>
+                <tr><th scope="row"><kbd>5</kbd> 分裂火弹</th><td>按住左键蓄力，松手向前方和左右射出三枚小火弹。射得越远，落点越分开，适合覆盖横向散开的目标。</td><td>升降台送车到上层后，已学蓄力火弹即可花 3 点学习。</td></tr>
+                <tr><th scope="row"><kbd>6</kbd> 聚束火焰</th><td>按住左键维持一束细而集中的火焰。瞄住同一点能在厚冰上融出窄而深的洞。</td><td>升降台送车到上层后，花 3 点学习。</td></tr>
+                <tr><th scope="row"><kbd>F</kbd> 飞行魔法</th><td>按 <kbd>F</kbd> 起飞，<kbd>空格</kbd> 上升，<kbd>C</kbd> 下降，<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 平移。松开移动键可在空中悬停施法。飞行持续 14 秒，到时或再按 <kbd>F</kbd> 会缓降。</td><td>亲自穿过冰封拱门后自动习得。</td></tr>
+                <tr><th scope="row"><kbd>Q</kbd> 高热施法</th><td>按 <kbd>Q</kbd> 进入 6 秒高热状态。期间火法威力提高，持续火焰最远可达 26 米。高热结束后需恢复 8 秒。</td><td>亲自穿过冰封拱门后，花 4 点学习。</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <table>
+            <caption>专项里的练习</caption>
+            <thead><tr><th scope="col">阶段</th><th scope="col">现场目标</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">坡轨运料</th><td>融开固定运料车的冰，让车滑过白线。可比较基础火焰的集中和扇形火焰的覆盖。</td></tr>
+              <tr><th scope="row">山口引航灯</th><td>点燃引火物，等主柴持续燃烧。可在现场试蓄力火弹，也可走近用持续火焰点燃。</td></tr>
+              <tr><th scope="row">双炉升降台</th><td>让两侧炉盘都热到抬起锁销，送运料车上层。</td></tr>
+              <tr><th scope="row">冰封拱门</th><td>处理挡路的冰，亲自穿过拱门抵达观测台。</td></tr>
+            </tbody>
+          </table>
+          <p>专项菜单中的「从头试练」和「单项试练」可以独立体验阶段。「快速试用三种火法」提供基础火焰、扇形火焰和蓄力火弹的对照。</p>
+          <figure>
+            <a href="./media/guide/fire-training.png" target="_blank" rel="noopener"><img src="./media/guide/fire-training.png" width="1280" height="800" loading="lazy" alt="火专项初火练习里，角色用基础火焰融开木匣下方的冰扣"></a>
+            <figcaption>开场先处理木匣的冰扣。完整训练会在同一存档累计冰体变化。</figcaption>
+          </figure>
+          <aside class="goal"><h4>结业目标</h4><p>融尽庭院里从训练开始就能接触的同一座巨冰。</p></aside>
+        </article>
+      </section>
+
+      <section id="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">按键速查</h2>
+        <table>
+          <thead><tr><th scope="col">按键</th><th scope="col">作用</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>、鼠标</th><td>移动、转向。点一下庭院让游戏接管视角。</td></tr>
+            <tr><th scope="row"><kbd>Shift</kbd>、<kbd>空格</kbd></th><td>快走、跳跃。</td></tr>
+            <tr><th scope="row">左键</th><td>瞄准、按住或松手施法。看准星旁和魔力栏下方的当前提示。</td></tr>
+            <tr><th scope="row"><kbd>J</kbd>、<kbd>E</kbd></th><td>打开手记、取样或指认。个别入门练习也用 <kbd>E</kbd> 确认降温或继续。</td></tr>
+            <tr><th scope="row"><kbd>0</kbd>、<kbd>3</kbd>–<kbd>6</kbd></th><td>研习中收手与切换法术。<kbd>3</kbd> 是火球术，<kbd>4</kbd> 是冻结术，<kbd>5</kbd> 与 <kbd>6</kbd> 是自创槽。火专项用单独的 <kbd>1</kbd>–<kbd>6</kbd> 槽。</td></tr>
+            <tr><th scope="row"><kbd>Esc</kbd></th><td>从庭院打开的手记按此键回到庭院，重新点画面可接管视角。在场内按此键打开暂停或课题选择。</td></tr>
+            <tr><th scope="row"><kbd>R</kbd></th><td>按当前课题提示执行。具体区别见<a href="#retry">重试与复位</a>。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="saves" aria-labelledby="saves-title">
+        <h2 id="saves-title">存档与重试</h2>
+        <p>继续时使用同一个浏览器和同一个游戏地址。每个浏览器和站点地址各有存档，清除站点数据会清除该档。可以从主菜单的「继续」回到上次保留的研习，也可直接重进相应课题。</p>
+        <table>
+          <caption>刷新后如何恢复</caption>
+          <thead><tr><th scope="col">课题</th><th scope="col">保存方式与可恢复内容</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">冻水过渠、火球术构筑</th><td>学到的操作、草稿与已封装术式保留在当前页面。刷新后重开练习。</td></tr>
+            <tr><th scope="row">自由构筑和水渠实物构筑</th><td>共用一个研习档。恢复草稿、术式、槽位、实物位置、冰扣、冰面及终题记录。</td></tr>
+            <tr><th scope="row">水渠翻板</th><td>独立研习档。恢复机关规则、连接、冰销、翻板、冰面和样本进度。</td></tr>
+            <tr><th scope="row">拆件与搭架</th><td>独立研习档。恢复切口、碎块姿态、指认、连接、手记和试练进度。</td></tr>
+            <tr><th scope="row">完整火专项</th><td>选「继续训练」读回已学能力、任务、运料车和冰体变化。</td></tr>
+            <tr><th scope="row">火专项单项、从头试练与快速试法</th><td>进度保留在当前页。刷新时从该试练起点重开。</td></tr>
+          </tbody>
+        </table>
+        <h3 id="retry">重试与复位</h3>
+        <ul>
+          <li><strong>回到安全位置。</strong> 冻水过渠、自由构筑和水渠翻板按 <kbd>R</kbd> 返回岸边。工坊按 <kbd>R</kbd> 返回入口，携样时按提示自行带回。火球术构筑的 <kbd>R</kbd> 会复位当前练习和站位。火专项后段的 <kbd>R</kbd> 用于高亮残冰。</li>
+          <li><strong>重新做水样对照。</strong> 在手记点「换清水」或「换整冰」重置水样。水渠实物构筑若正在做终题，主动换水样会退出本次终题。想恢复滑块和冰扣，可用「复位实物与场」。</li>
+          <li><strong>从终题初始场景再来。</strong> 点「开始终题」会按课题重置实物和场景，手记与已封装术式会保留。按钮附近会说明哪些状态随场景重置。</li>
+          <li><strong>找回试过的配方。</strong> 草稿改动后可从「试放记录」或「载入已封装术式」回到已有版本。试放按钮旁会显示缺卡、缺对象或需要完成哪段练习。</li>
+        </ul>
+      </section>
+      <footer class="guide-footer">
+        <span>适用于《魔法沙盒》Windows 试玩包 0.1</span>
+        <a href="#top">回到顶部</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

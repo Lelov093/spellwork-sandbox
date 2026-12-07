@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《魔法沙盒》是 PC 单人第一人称试玩。从空白手记构筑术式，在庭院试放，亲手改变通路。">
+  <title>游戏介绍 · 魔法沙盒</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./showcase.css">
+</head>
+<body>
+  <header class="hero"><div class="hero-inner">
+    <span>PC 试玩版 0.1</span>
+    <h1>魔法沙盒</h1>
+    <p>从空白手记组合术式，在第一人称庭院中试放。踩过亲手冻出的冰路，沿画出的切面拆开木梁，把碎料重新接成能承重的结构。</p>
+    <nav aria-label="试玩入口">
+      <a class="primary" href="../fire-training/index.html?study=freeze&amp;guide=1">开始推荐试玩</a>
+      <a href="../fire-training/menu.html">打开主菜单</a>
+      <a href="./guide.html">玩家指南</a>
+    </nav>
+  </div></header>
+  <main>
+    <section aria-labelledby="play-title">
+      <h2 id="play-title">从手记到庭院</h2>
+      <div class="features">
+        <article><h3>自己写一道术式</h3><p>摆放母律操作和显象，决定何时放热、降温或牵引。试放后把改好的术式装进法术栏。</p></article>
+        <article><h3>改变脚下的通路</h3><p>走上冰面，搭起木件，或让配重和压板接力。自由构筑等研习会保存你改变过的场景。</p></article>
+        <article><h3>在专项里练到精通</h3><p>从融开木匣上的冰扣开始，逐步掌握更远、更集中的火法，最后处理庭院里同一座巨冰。</p></article>
+      </div>
+    </section>
+    <template id="showcase-video">
+      <section aria-labelledby="film-title">
+        <h2 id="film-title">实机短片</h2>
+        <video controls preload="metadata" poster="./media/ice-route.png" aria-label="魔法沙盒实机短片">
+          <source src="./media/gameplay.mp4" type="video/mp4">
+          <track kind="captions" src="./media/gameplay.vtt" srclang="zh-CN" label="简体中文" default>
+        </video>
+      </section>
+    </template>
+    <section aria-labelledby="images-title">
+      <h2 id="images-title">实机画面</h2>
+      <div class="gallery">
+        <figure><a href="./media/main-menu.png"><img src="./media/main-menu.png" loading="lazy" width="1280" height="720" alt="魔法沙盒主菜单"></a><figcaption>从推荐路线开始或自由选择课题</figcaption></figure>
+        <figure><a href="./media/recipe.png"><img src="./media/recipe.png" loading="lazy" width="1280" height="720" alt="把圈定施法区和降温放进两个时机"></a><figcaption>从两张操作卡构筑冻结术</figcaption></figure>
+        <figure><a href="./media/ice-route.png"><img src="./media/ice-route.png" loading="lazy" width="1280" height="720" alt="第一人称走上水渠中的冰路"></a><figcaption>冰路承担脚下的碰撞</figcaption></figure>
+        <figure><a href="./media/cut-line.png"><img src="./media/cut-line.png" loading="lazy" width="1280" height="720" alt="木梁上显示金色的实际截线"></a><figcaption>松手前看见实际切口</figcaption></figure>
+        <figure><a href="./media/timber-support.png"><img src="./media/timber-support.png" loading="lazy" width="1280" height="720" alt="玩家脚下由木料承托"></a><figcaption>木料仍在场内，可以移动和承重</figcaption></figure>
+        <figure><a href="./media/glacier.png"><img src="./media/glacier.png" loading="lazy" width="1280" height="720" alt="火法在冰体上融出的凹面"></a><figcaption>同一座巨冰上的融痕会累积</figcaption></figure>
+      </div>
+    </section>
+    <section id="controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">开始玩</h2>
+      <p>解压 Windows 试玩包，双击「启动魔法沙盒.cmd」。使用支持 WebGL 2 的 Chrome 或 Edge，在主菜单选「开始试玩」。进入庭院后单击画面接管视角。</p>
+      <dl class="controls">
+        <div><dt>WASD · 鼠标</dt><dd>移动和观察</dd></div>
+        <div><dt>左键</dt><dd>瞄准并施法，具体方式见当前术式提示</dd></div>
+        <div><dt>J · E</dt><dd>打开手记 · 取样或指认物体</dd></div>
+        <div><dt>0 · 3–6</dt><dd>空手 · 切换已封装术式，火专项使用自己的 1–6 槽</dd></div>
+        <div><dt>Esc · R</dt><dd>返回或暂停 · 按当前课题提示返回岸边、入口或复位</dd></div>
+      </dl>
+      <p>自由构筑、水渠翻板、拆件与搭架和完整火专项保存在当前浏览器。火球术、冻水过渠及火专项单项使用当前页面的进度。用同一浏览器和地址继续，刷新后按课题入口的说明恢复。</p>
+    </section>
+  </main>
+  <footer>《魔法沙盒》试玩版 0.1 · Windows x64 <a href="./credits.txt">署名与许可</a></footer>
+</body>
+</html>

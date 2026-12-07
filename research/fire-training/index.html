@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>火魔法专项 · 魔法沙盒</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../frostcourt/style.css"><link rel="stylesheet" href="./training.css"><link rel="stylesheet" href="./journal.css"><link rel="stylesheet" href="./fireball.css"><link rel="stylesheet" href="./game-menu.css"><script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","@dimforge/rapier3d-compat":"../node_modules/@dimforge/rapier3d-compat/rapier.mjs"}}</script></head>
+<body><main id="game"><canvas id="scene" tabindex="-1" aria-label="魔法沙盒庭院"></canvas><img id="wand" src="../frostcourt/assets/wand.png" alt="" draggable="false">
+<div id="trainingLocation" class="location">魔法沙盒<span>观星庭院</span></div><div id="reticle" aria-hidden="true"><i></i></div>
+<section id="gameEntrance" class="game-entrance" aria-label="玩法入口" hidden></section>
+<section id="fieldUi" hidden>
+<div id="timberCutStroke" hidden aria-hidden="true"></div>
+<div id="guidanceHud">
+<aside id="iceProgress" class="ice-summary" aria-labelledby="iceTitle"><div class="ice-heading"><strong id="iceTitle">融尽巨冰</strong><b id="icePercent" data-ice-percent>0.0%</b></div>
+<progress data-ice-meter max="100" value="0" aria-label="已融冰量"></progress>
+<div class="ice-caption"><span data-ice-status></span><span id="iceGuideKey" hidden><kbd>R</kbd> 高亮残冰</span></div></aside>
+<aside id="assignment" hidden aria-labelledby="questTitle"><span class="compass" aria-hidden="true">✧</span><div><small id="lessonStatus"></small><strong id="questTitle"></strong><div id="quest" aria-live="polite"></div>
+<div id="furnaceReadout" hidden><div id="leftFurnace"><span>左炉</span><i></i><small></small></div><div id="rightFurnace"><span>右炉</span><i></i><small></small></div></div>
+</div></aside>
+<aside id="fireballGuide" hidden aria-labelledby="fireballTitle">
+<small id="fireballChapter"></small><strong id="fireballTitle"></strong>
+<p id="fireballInstruction" aria-live="polite"></p><progress id="fireballHeatMeter" max="100" value="0" aria-label="球内储热" hidden></progress><small id="fireballReadout"></small><small class="fireball-reset"><kbd>R</kbd> <span id="practiceReset">复位练习和站位</span></small>
+</aside>
+</div>
+<div id="hud"><span class="sigil">✧</span><div><strong id="spell">基础火焰</strong><div class="manaRow"><div class="resource"><i id="fill"></i></div><small id="meter"></small></div><small id="castHelp"></small><div id="highHeatStatus" hidden><kbd>Q</kbd> 高热施法 <span id="heatTimer">就绪</span></div><div id="flightStatus" hidden><kbd>F</kbd> 飞行 <span id="flightTimer">就绪</span><small id="flightControls" hidden>空格上升 · C 下降 · F 降落</small></div></div></div>
+<div id="hotbar" role="group" aria-label="装备法术">
+<button id="studyEmptySlot" class="seal" type="button" title="收起法杖" hidden><kbd>0</kbd><span>空手</span></button>
+<button id="fireballSlot" class="seal" type="button" hidden><canvas aria-hidden="true"></canvas><kbd>3</kbd><span>火球术</span></button><button id="freezeSlot" class="seal" type="button" hidden><canvas aria-hidden="true"></canvas><kbd>4</kbd><span>冻结术</span></button><button id="composeSlot5" class="seal compose-slot" type="button" hidden><canvas aria-hidden="true"></canvas><kbd>5</kbd><span></span></button><button id="composeSlot6" class="seal compose-slot" type="button" hidden><canvas aria-hidden="true"></canvas><kbd>6</kbd><span></span></button></div><div id="aim"></div>
+<div id="beaconMarker" hidden aria-hidden="true"><i></i><span></span></div>
+<div class="field-tools"><button id="tasksButton" aria-label="打开任务总表">任务 <kbd>T</kbd></button><button id="mapButton" aria-label="打开庭院地图">庭院图 <kbd>M</kbd></button></div></section>
+<button id="bookButton" hidden aria-label="打开研究手记"><span class="bookGlyph" aria-hidden="true">✧</span><span>研究手记<small id="balance"></small></span><kbd>J</kbd></button>
+<div id="reward" hidden role="status"><span class="rewardStar">✦</span><div><strong id="rewardTitle"></strong><span id="rewardAmount"></span></div></div>
+<section id="menu"><p class="eyebrow">通识魔法　／　专项训练</p><h1 id="menuTitle">初火练习</h1><p id="intro">石台上的木匣被两枚冰扣封住了。用基础火焰融开冰扣，靠近取出木匣。</p><div class="keys" id="trainingKeys"><span><b>WASD</b> 移动</span><span><b>空格</b> 跳跃</span><span><b>左键</b> 施法</span><span><b>E</b> 取物</span><span><b>J</b> 手记</span><span><b>T</b> 任务</span><span><b>M</b> 庭院图</span><span><b>1–6</b> 切换法术</span><span><b>Esc</b> 暂停</span></div>
+<div id="fireballKeys" class="keys" hidden><span><b>左键</b> 练习／施法</span><span><b>WASD</b> 移动</span><span><b>E</b> 放热／继续</span><span><b>J</b> 研究手记</span><span><b>3</b> 火球术</span><span><b>R</b> 复位练习</span><span><b>Esc</b> 暂停</span></div>
+<div id="canalKeys" class="keys" hidden><span><b>WASD</b> 移动</span><span><b>左键</b> 划界／施法</span><span><b>E</b> 降温／取样</span><span><b>J</b> 研究手记</span><span><b>3</b> 火球术</span><span><b>4</b> 冻结术</span><span><b>R</b> 返回岸边</span><span><b>Esc</b> 暂停</span></div>
+<div class="actions"><button id="enter" disabled>正在准备庭院…</button><details id="practiceRoutes"><summary>单项试练</summary><div class="practiceLinks"><a id="fireballTrial" href="?rehearsal=fireball">火球术构筑</a><a id="canalTrial" href="?rehearsal=canal">冻水过渠</a><a id="replay" href="?rehearsal=1" hidden>从头试练</a><a id="spellTrial" href="?rehearsal=spells" hidden>试用三种火法</a><a id="beaconTrial" href="?rehearsal=beacon" hidden>山口引航灯</a><a id="liftTrial" href="?rehearsal=lift" hidden>双炉升降台</a><a id="archTrial" href="?rehearsal=arch" hidden>冰封拱门</a><a id="graduationTrial" href="?rehearsal=graduation" hidden>融尽巨冰</a></div></details></div><small id="storage">火专项独立存档 · 自动保存于本浏览器</small></section>
+<section id="fieldMap" hidden role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+<div class="mapHeading"><h2 id="mapTitle">观星庭院</h2><p id="mapCurrent"></p></div>
+<button id="mapBack">返回庭院 <kbd>M</kbd></button><span id="mapNorth" aria-hidden="true">↑ 北</span>
+<div id="mapPins" aria-hidden="true"></div><div id="mapPlayer" aria-hidden="true">▲</div>
+<div class="mapKey"><p>蓝色箭头标出你的位置和朝向</p><ol id="mapLegend" aria-label="庭院地点"></ol></div>
+</section>
+<section id="journal" hidden role="dialog" aria-modal="true" aria-labelledby="journalTitle"><article class="journal-book">
+<header class="journal-header"><h2 id="journalTitle">研究手记</h2>
+<div role="tablist" aria-label="手记分页" class="journal-tabs"><button id="researchTab" role="tab" aria-controls="researchPage" aria-selected="true">术式研习 <kbd>J</kbd></button><button id="tasksTab" role="tab" aria-controls="tasksPage" aria-selected="false" tabindex="-1">任务总表 <kbd>T</kbd></button><button id="constructionTab" role="tab" aria-controls="constructionPage" aria-selected="false" hidden>术式构筑</button></div>
+<button id="back">返回庭院</button></header>
+<div id="researchPage" class="journal-body research-layout" role="tabpanel" aria-labelledby="researchTab">
+<aside class="research-notes" aria-labelledby="notesTitle"><h3 id="notesTitle">观察记录</h3><div class="painting" role="img" aria-label="黄铜包边的木匣融冰写生"></div><div id="record"></div></aside>
+<section class="skill-page" aria-label="成长加点"><div class="skill-balance" id="points" aria-live="polite"></div><div id="choices"></div></section></div>
+<div id="tasksPage" class="journal-body task-layout" role="tabpanel" aria-labelledby="tasksTab" hidden>
+<section class="task-index" aria-labelledby="taskListTitle"><div class="task-index-heading"><h3 id="taskListTitle">火专项训练</h3><small id="taskCount"></small></div><ol id="taskList" aria-label="普通任务"></ol></section>
+<div class="task-paper"><section class="task-detail" aria-labelledby="taskDetailTitle"><div class="task-detail-heading"><h3 id="taskDetailTitle"></h3><span id="taskDetailState"></span></div>
+<dl class="task-meta"><div><dt>地点</dt><dd id="taskPlace"></dd></div><div><dt>奖励</dt><dd id="taskReward"></dd></div></dl>
+<div class="task-next" id="taskNext"><b id="taskStepTitle"></b><p id="taskStep"></p></div><button id="trackTask"></button></section>
+<section class="ice-summary book-ice" aria-labelledby="bookIceTitle"><small>结业计划</small><div class="ice-heading"><h3 id="bookIceTitle">融尽巨冰</h3><b data-ice-percent>0.0%</b></div>
+<progress data-ice-meter max="100" value="0" aria-label="已融冰量"></progress><p data-ice-status></p></section></div></div>
+<div id="constructionPage" class="journal-body construction-layout" role="tabpanel" aria-labelledby="constructionTab" hidden>
+<aside class="operation-palette" aria-labelledby="operationsTitle"><div id="studySpellList" aria-label="术式配方" hidden></div><h3 id="operationsTitle">已学操作</h3><div id="fireballOperations"></div><div id="freeOperations" aria-label="母律与显象卡片" tabindex="0" hidden></div><p id="operationsScroll" class="journal-scroll-hint" hidden>滚动查看更多卡片 ↓</p></aside>
+<section id="presetRecipe" class="recipe-paper" aria-labelledby="recipeTitle"><h3 id="recipeTitle">火球术草稿</h3>
+<p class="recipe-help">拖动操作到对应阶段，或先点操作再点阶段。</p>
+<div id="fireballRules"></div>
+<p id="fireballRecipeStatus" role="status"></p>
+<div id="fireballObservations" aria-label="试放记录" hidden></div>
+<div class="recipe-actions"><button id="tryFireball" type="button" disabled aria-describedby="fireballRecipeStatus">现场试放</button><button id="packageFireball" type="button" disabled aria-describedby="fireballRecipeStatus">封装到 3 号槽</button></div>
+</section>
+<section id="freeRecipe" class="recipe-paper" aria-labelledby="composeHeading" hidden>
+  <header class="compose-header"><h3 id="composeHeading">空白手记</h3><div>
+    <button id="flipRuleView" type="button" aria-pressed="false" hidden>已布规则</button>
+    <button id="composeObjects" type="button" aria-expanded="false">实物构筑</button>
+    <button id="composeNew" type="button">新建空白</button>
+    <select id="composeLibrary" aria-label="打开已封装术式"></select>
+  </div></header>
+  <section id="composeBench" hidden aria-label="实物构筑">
+    <div class="bench-tools"><button type="button" id="composeIdentify">名相·到庭院指认</button><select id="flipLocateObject" aria-label="定位实物" hidden><option value="">定位实物</option></select><span id="composeRefs"></span></div>
+    <div class="bench-tools" id="flipExercises" hidden aria-label="翻板试练">
+      <button type="button" data-flip-exercise="plate">压板对照</button>
+      <button type="button" data-flip-exercise="link">借力与断缘</button>
+      <button type="button" data-flip-exercise="goal" aria-describedby="composeResetNote">开始终题</button>
+    </div>
+    <div class="bench-tools" id="timberExercises" hidden aria-label="拆件与搭架试练">
+      <button type="button" data-timber-exercise="cut">切割与搬运</button>
+      <button type="button" data-timber-exercise="links">结与缚</button>
+      <button type="button" data-timber-exercise="goal" aria-describedby="composeResetNote">开始终题</button>
+    </div>
+    <p id="timberConnections"></p>
+    <div class="bench-tools"><label id="composeTriggerLabel">越界触发物 <select id="composeTrigger"></select></label>
+      <span class="original-bench-tools">
+      <button type="button" id="composeResetRail">复位实物与场</button>
+      <button type="button" id="composeRoad">备对照冰路</button>
+      <button type="button" id="composeGoal" aria-describedby="composeResetNote">开始终题 · 清水起步</button></span></div>
+    <small id="composeGoalText"></small>
+    <small class="reset-note" id="composeResetNote">开始终题时复位场景，保留手记与法术栏。</small>
+    <details id="composeQuestions"><summary>实物试练题签</summary>
+      <p>搬运　把铜滑块送上同一块压板。一次试试中途停住再拉回，一次试试松手后转身观察。</p>
+      <p>越界　备好对照冰路。让滑块越界时只融门扣，走到对岸。换成光球或架上冰扣，再比较进界与离界。</p>
+      <p>系定　用清水和整冰各试一次。把场系到滑块，看它走过的地方是否能落脚。</p>
+    </details>
+  </section>
+  <details id="freeLessonNotes">
+    <summary>自由实验题签</summary>
+    <dl>
+      <dt>沿途与抵达</dt><dd>在「按住」依次放光球、牵引、范围、划界、系定，在「沿途」放降温。试走冰路，再把降温移到「抵达施法区」对照。</dd>
+      <dt>临时冰桥</dt><dd>试试条带划界。闭合时降温，延时后放热，按住蓄热后松手布场。</dd>
+      <dt>牵热开渠</dt><dd>换成整冰水样，沿途的降温改成放热。蓄热后牵着光球走，看冰面在哪里融开。</dd>
+    </dl>
+  </details>
+  <section id="flipRulesPanel" hidden aria-label="界阈·定阈">
+    <div id="flipActiveRules" aria-label="已布规则"></div>
+    <form id="flipRuleForm">
+      <h4>界阈·定阈</h4>
+      <div class="flip-rule-fields">
+        <label>触发物<select id="flipRuleSource" aria-label="压板触发物"></select></label>
+        <label>压板<select id="flipRulePlate" aria-label="参照压板"></select></label>
+        <label>时机<select id="flipRuleEdge" aria-label="压板时机"></select></label>
+        <label>操作<select id="flipRuleEffect" aria-label="触发操作"></select></label>
+        <label>作用对象<select id="flipRuleTarget" aria-label="规则作用对象"></select></label>
+      </div>
+      <p id="flipRuleStatus" role="status"></p>
+      <div class="flip-rule-actions"><button type="button" id="flipRuleNew">新建规则</button>
+        <select id="flipRuleSlot" aria-label="布下的规则位置"></select>
+        <button type="submit" id="flipRuleTry">现场布置</button>
+      </div>
+    </form>
+    <details id="flipRuleHistory" hidden><summary>机关记录</summary><ol></ol></details>
+  </section>
+  <p id="composeCardHint" class="recipe-help">把卡片拖到对应的时机行，也可选中后点击时机。</p>
+  <div id="composeRules" aria-label="术式步骤" tabindex="0"></div>
+  <p id="timingScroll" class="journal-scroll-hint" hidden>滚动查看其余时机 ↓</p>
+  <p id="composeStatus" role="status"></p>
+  <details id="composeHistory" hidden><summary>试放记录</summary><ul></ul></details>
+  <footer class="compose-footer">
+    <div class="compose-samples" aria-label="更换西侧试验水样"><strong>西侧水样</strong>
+      <button id="composeWater" type="button">换清水</button><button id="composeIce" type="button">换整冰</button><small id="composeSampleStatus" aria-live="polite"></small>
+    </div>
+    <div class="recipe-actions compose-actions">
+      <input id="composeName" type="text" maxlength="16" aria-label="术式名称" placeholder="术式名称" autocomplete="off">
+      <select id="composeSlotChoice" aria-label="封装槽位"><option value="5">5 号槽</option><option value="6">6 号槽</option></select>
+      <button id="composeTry" type="button" disabled aria-describedby="composeStatus">现场试放</button><button id="composeSeal" type="button" disabled aria-describedby="composeStatus">封装到法术栏</button>
+    </div>
+  </footer>
+</section></div>
+</article><button class="journal-return" id="journalReturn" type="button" hidden><kbd>Esc</kbd> 返回</button></section>
+<section id="showcaseStep" role="dialog" aria-modal="true" aria-labelledby="showcaseStepTitle" hidden>
+  <h2 id="showcaseStepTitle"></h2><p id="showcaseStepText"></p>
+  <div class="showcase-step-actions">
+    <button id="showcaseStepNext" type="button"></button>
+    <button id="showcaseStepExplore" type="button">继续自由试法</button>
+    <button id="showcaseStepStay" type="button"></button>
+  </div>
+</section>
+<div id="hint" role="status"></div></main><script type="module" src="./play.mjs"></script></body></html>

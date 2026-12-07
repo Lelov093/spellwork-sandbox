@@ -1,0 +1,31 @@
+:root{color-scheme:dark;--ink:#101a2a;--panel:#1a293e;--line:#465674;--text:#f7edd9;--muted:#c5cbd6;--gold:#efd098}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+.hero{min-height:min(570px,78vh);display:grid;align-items:center;background:linear-gradient(90deg,#111d31f5 6%,#14223bc4 43%,#16233b45),url('../fire-training/menu-assets/title.png') center/cover}
+.hero-inner,main,footer{width:min(1060px,calc(100% - 40px));margin-inline:auto}
+.hero-inner{padding:70px 0;max-width:1060px}
+.hero-inner>span{color:var(--gold);font-size:14px}
+h1,h2,h3{font-family:SimSun,serif;line-height:1.25}
+h1{font-size:clamp(52px,8vw,104px);margin:9px 0 16px;color:#fff0ce;letter-spacing:.09em;text-shadow:0 4px 20px #091221}
+.hero p{max-width:420px;margin:0 0 24px;font-size:18px}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+a{color:var(--gold);text-underline-offset:4px}
+nav a{display:inline-block;border:1px solid #b8a384;border-radius:7px;padding:8px 16px;background:#1f314d;color:#fff0d5;text-decoration:none}
+nav a.primary{background:var(--gold);color:#1e2a3d;font-weight:700;border-color:transparent}
+a:focus-visible,video:focus-visible{outline:2px solid #ffe7b9;outline-offset:4px}
+main{padding-top:38px}
+section{margin-bottom:43px}
+h2{margin:0 0 16px;color:var(--gold);font-size:clamp(24px,3.5vw,34px)}
+h3{margin:0 0 9px;font-size:21px}
+.features,.gallery,.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.features article,.controls div{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:14px 16px}
+.features p,dd{margin:0;color:var(--muted)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#080e17;border:1px solid var(--line);border-radius:9px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+figcaption{color:var(--muted);padding-top:5px;font-size:14px}
+dt{font-weight:700;margin-bottom:3px}
+footer{color:var(--muted);border-top:1px solid var(--line);padding:16px 0 30px;font-size:14px}
+footer a{margin-left:14px}
+@media(max-width:760px){.hero{min-height:0}.features,.gallery,.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.features,.gallery,.controls{grid-template-columns:1fr}.hero-inner{padding:50px 0}}

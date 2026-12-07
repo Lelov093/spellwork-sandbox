@@ -1,0 +1,13 @@
+《魔法沙盒》试玩版 0.1
+
+游戏、庭院和术式构筑系统由项目团队制作。实机配图取自试玩版。
+
+Three.js 0.186.1（MIT）及其内含的 Earcut（ISC）、Rapier 0.19.3（Apache-2.0）用于图形和物理。
+火焰、烟雾与火花粒子使用 Kenney Vleugels 的 Particle Pack 1.1（CC0 1.0）。
+便携试玩包使用 Node.js 24.11.1 启动本地服务。包内 licenses 目录附相应的许可与版权声明。
+界面使用本机已装字体。
+
+Three.js https://github.com/mrdoob/three.js/tree/r186
+Rapier https://github.com/dimforge/rapier.js
+Kenney https://kenney.nl/assets/particle-pack
+Node.js https://nodejs.org/en/blog/release/v24.11.1
